@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captain's Log Summarizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="wave wave-a" aria-hidden="true"></div>
+  <div class="wave wave-b" aria-hidden="true"></div>
+
+  <main class="deck">
+    <header class="masthead">
+      <p class="eyebrow">Black Flag Intelligence</p>
+      <h1>Captain's Log Summarizer</h1>
+      <p class="subtitle">Paste your text, summon the AI crew, and get a crisp summary from the high seas.</p>
+      <div class="badges">
+        <span id="apiBadge" class="badge">Checking API...</span>
+        <span class="badge brass">Nautical Mode Active</span>
+      </div>
+    </header>
+
+    <section class="cargo">
+      <div class="label-row">
+        <label for="inputText">Raw Text</label>
+        <span id="charCount">0 chars</span>
+      </div>
+      <textarea id="inputText" placeholder="Paste your long text here..."></textarea>
+
+      <div class="controls">
+        <div class="control-block">
+          <label for="summaryLength">Summary Depth</label>
+          <select id="summaryLength">
+            <option value="brief">Brief (2-3 lines)</option>
+            <option value="balanced" selected>Balanced (4-6 lines)</option>
+            <option value="detailed">Detailed (7-10 lines)</option>
+          </select>
+        </div>
+
+        <label class="toggle">
+          <input id="soundToggle" type="checkbox" checked>
+          <span>Pirate Sound FX</span>
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="summarizeBtn">Hoist AI Summary</button>
+        <button id="clearBtn" class="ghost">Clear Deck</button>
+      </div>
+
+      <p id="statusText" class="status">Awaiting your orders, captain.</p>
+    </section>
+
+    <section class="treasure">
+      <label for="outputText">Summary</label>
+      <textarea id="outputText" readonly placeholder="Your summary will appear here..."></textarea>
+      <p class="hint">Runs through a secure backend endpoint so your API key stays server-side.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
